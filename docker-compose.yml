@@ -1,0 +1,69 @@
+version: '3'
+services:
+  namenode:
+    build: ./namenode
+    container_name: hdfs_namenode
+    ports:
+      - "9001:9001"
+    volumes:
+      - namenode_data:/app/data
+    networks:
+      - hdfs_network
+    environment:
+      - PORT=9001
+  datanode1:
+    build: ./datanode
+    container_name: hdfs_datanode1
+    depends_on:
+      - namenode
+    environment:
+      - PORT=50001
+      - NAMENODE_HOST=namenode
+      - NAMENODE_PORT=9001
+      - HOST=datanode1
+    ports:
+      - "50001:50001"
+    volumes:
+      - datanode1_data:/app/storage
+    networks:
+      - hdfs_network
+  datanode2:
+    build: ./datanode
+    container_name: hdfs_datanode2
+    depends_on:
+      - namenode
+    environment:
+      - PORT=50002
+      - NAMENODE_HOST=namenode
+      - NAMENODE_PORT=9001
+      - HOST=datanode2
+    ports:
+      - "50002:50002"
+    volumes:
+      - datanode2_data:/app/storage
+    networks:
+      - hdfs_network
+  datanode3:
+    build: ./datanode
+    container_name: hdfs_datanode3
+    depends_on:
+      - namenode
+    environment:
+      - PORT=50003
+      - NAMENODE_HOST=namenode
+      - NAMENODE_PORT=9001
+      - HOST=datanode3
+    ports:
+      - "50003:50003"
+    volumes:
+      - datanode3_data:/app/storage
+    networks:
+      - hdfs_network
+networks:
+  hdfs_network:
+    driver: bridge
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  datanode3_data:

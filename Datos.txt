@@ -1,0 +1,24 @@
+https://mui.com/material-ui/all-components/
+
+Como puedo implementar con Python un DFS tipo HDSF donde tenga 
+1 NameNode y multiples DataNodes con la finalidad de que un cliente a través de un cli 
+pueda:
+
+Operaciones básicas:
+● put <archivo>: dividir un archivo en bloques y distribuirlos en DataNodes
+● get <archivo>: recuperar un archivo reconstruyéndolo a partir de los bloques
+● ls, rm, mkdir, rmdir: comandos básicos de gestión
+● Cada cliente gestiona solo sus propios archivos mediante una autenticación básica
+(user/pass).
+● Además debe contar con APIs – operaciones basica de lectura / escritura de archivos
+(bloques) desde clientes GridMR.
+
+Está perfecto, pero necesito que la solución esté implementada en estos lenguajes:
+
+C++ para el NameNode
+Java para los DataNodes
+Python para el CLi
+
+Necesito crear contenedores linux en docker en MAC para poder iniciar cada proyecto, el namenode y
+los contenedores.
+El CLI lo ejecutare desde mi MAC.
